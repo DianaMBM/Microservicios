@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  usuarios:
+    build: ./usuarios
+    ports:
+      - "3001:3001"
+
+
+  pedidos:
+    build: ./pedidos
+    ports:
+      - "3002:3002"
+    depends_on:
+      - usuarios
+      - inventarios
+
+  inventarios:
+    build: ./inventarios
+    ports:
+      - "3005:3003"
+
+
+
